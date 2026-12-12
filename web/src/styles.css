@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #090909;
+  --header-bg: rgba(9, 9, 9, 0.84);
+  --surface: #111111;
+  --surface-2: #181818;
+  --surface-3: #202020;
+  --ink: #f5f5f5;
+  --muted: #a3a3a3;
+  --subtle: #949494;
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --hanko: #ff7060;
+  --hanko-ink: #090909;
+  --cta-bg: #f5f5f5;
+  --cta-ink: #090909;
+  --danger-bg: #241111;
+  --danger-border: rgba(255, 112, 96, 0.45);
+  --danger-ink: #ffb4ab;
+  --syn-kw: #d2bfff;
+  --syn-fn: #8be0ff;
+  --syn-str: #9ef0b8;
+  --syn-com: #949494;
+  --syn-num: #ffd980;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f7f5;
+  --header-bg: rgba(247, 247, 245, 0.86);
+  --surface: #ecece8;
+  --surface-2: #ffffff;
+  --surface-3: #e3e3de;
+  --ink: #0e0e0e;
+  --muted: #4d4d4a;
+  --subtle: #555551;
+  --hairline: rgba(14, 14, 14, 0.11);
+  --hairline-strong: rgba(14, 14, 14, 0.28);
+  --hanko: #b8291d;
+  --hanko-ink: #ffffff;
+  --cta-bg: #0e0e0e;
+  --cta-ink: #f7f7f5;
+  --danger-bg: #fcebeb;
+  --danger-border: rgba(184, 41, 29, 0.45);
+  --danger-ink: #7d1810;
+  --syn-kw: #6b21a8;
+  --syn-fn: #075985;
+  --syn-str: #166534;
+  --syn-com: #555551;
+  --syn-num: #92400e;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Maple Mono NF", "Maple Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hanko);
+    outline-offset: 2px;
+  }
+
+  option {
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+}
+
+.hoshi-wordmark {
+  background: linear-gradient(180deg, var(--ink) 15%, var(--muted) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hoshi-hanko {
+  color: var(--hanko);
+  border: 1.5px solid var(--hanko);
+}
+
+.hoshi-hanko-solid {
+  background-color: var(--hanko);
+  color: var(--hanko-ink);
+}
+
+.hoshi-hairline {
+  border-color: var(--hairline);
+}
+
+.hoshi-surface {
+  background-color: var(--surface);
+  border-color: var(--hairline);
+}
+
+.hoshi-surface-2 {
+  background-color: var(--surface-2);
+  border-color: var(--hairline);
+}
+
+.hoshi-cta {
+  background-color: var(--cta-bg);
+  color: var(--cta-ink);
+  transition: opacity 140ms ease, transform 120ms ease;
+}
+
+.hoshi-cta:hover {
+  opacity: 0.86;
+}
+
+.hoshi-cta:active {
+  transform: translateY(1px);
+}
+
+.hoshi-ghost-btn {
+  color: var(--muted);
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.hoshi-ghost-btn:hover {
+  color: var(--ink);
+  background-color: var(--surface-2);
+}
+
+.hoshi-outline-btn {
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink);
+  background-color: transparent;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.hoshi-outline-btn:hover {
+  background-color: var(--surface-2);
+}
+
+.hoshi-error {
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-ink);
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

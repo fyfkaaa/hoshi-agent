@@ -1,0 +1,20 @@
+{
+  "name": "Hoshi-VibeCodeTest",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "highlight.js": "^11.12.0"
+  }
+}

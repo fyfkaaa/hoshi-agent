@@ -1,0 +1,573 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  html,
+  body {
+    height: 100%;
+    color-scheme: dark;
+    background-color: #0e0e0e;
+    color: #f2f2f2;
+    font-family: "Maple Mono NF", "Maple Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  button,
+  select,
+  code,
+  pre {
+    font-family: inherit;
+  }
+}
+
+.selectable {
+  user-select: text;
+}
+
+/* Тонкий монохромный скроллбар */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Плавные анимации UI */
+@keyframes msgIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes heroGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.08));
+    transform: translateY(0px);
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.16));
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.anim-msg {
+  animation: msgIn 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.anim-pop {
+  animation: popIn 140ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hoshi-wordmark {
+  background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 52%, #7e7e7e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroGlow 5s ease-in-out infinite;
+}
+
+.hoshi-hanko {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #222222 0%, #151515 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f2f2f2;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.35);
+  user-select: none;
+}
+
+.hoshi-composer-box {
+  background: linear-gradient(180deg, #191919 0%, #141414 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hoshi-composer-box:focus-within {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.stream-cursor::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 2px;
+  color: #f2f2f2;
+  animation: blinkCursor 0.9s infinite;
+}
+
+/* Markdown стилизация ответов */
+.hoshi-md {
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.hoshi-md p {
+  margin: 0.4em 0;
+}
+
+.hoshi-md p:first-child {
+  margin-top: 0;
+}
+
+.hoshi-md p:last-child {
+  margin-bottom: 0;
+}
+
+.hoshi-md h1,
+.hoshi-md h2,
+.hoshi-md h3 {
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0.9em 0 0.4em;
+}
+
+.hoshi-md h1 {
+  font-size: 1.15em;
+}
+
+.hoshi-md h2 {
+  font-size: 1.05em;
+}
+
+.hoshi-md ul,
+.hoshi-md ol {
+  margin: 0.45em 0;
+  padding-left: 1.4em;
+}
+
+.hoshi-md ul {
+  list-style: disc;
+}
+
+.hoshi-md ol {
+  list-style: decimal;
+}
+
+.hoshi-md li {
+  margin: 0.2em 0;
+}
+
+.hoshi-md a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.9;
+}
+
+.hoshi-md a:hover {
+  opacity: 1;
+}
+
+.hoshi-md blockquote {
+  border-left: 2px solid rgba(255, 255, 255, 0.25);
+  padding-left: 0.85em;
+  color: #a8a8a8;
+  margin: 0.55em 0;
+}
+
+.hoshi-md code.inline-code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  font-size: 0.88em;
+  color: #ffffff;
+}
+
+.hoshi-code-wrap {
+  margin: 0.65em 0;
+  border-radius: 16px;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.hoshi-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.85rem;
+  background: #1a1a1a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  color: #8c8c8c;
+}
+
+.hoshi-code-wrap pre {
+  margin: 0;
+  padding: 0.85rem;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #ececec;
+}
+
+.hoshi-md h4 {
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0.75em 0 0.3em;
+  font-size: 0.98em;
+}
+
+.hoshi-md p {
+  margin: 0.45em 0;
+}
+
+.hoshi-md p:first-child {
+  margin-top: 0;
+}
+
+.hoshi-md p:last-child {
+  margin-bottom: 0;
+}
+
+.hoshi-md hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 0.85em 0;
+}
+
+.hoshi-md del {
+  color: #8a8a8a;
+  text-decoration: line-through;
+}
+
+.hoshi-md ul.hoshi-task-list {
+  list-style: none;
+  padding-left: 0.15em;
+}
+
+.hoshi-md li.hoshi-task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.hoshi-md .hoshi-task-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.22em;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: transparent;
+  font-size: 10px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.hoshi-md .hoshi-task-box[data-checked="true"] {
+  background: #f2f2f2;
+  color: #0e0e0e;
+  border-color: #f2f2f2;
+}
+
+.hoshi-md .hoshi-table-wrap {
+  margin: 0.65em 0;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #141414;
+}
+
+.hoshi-md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.hoshi-md th,
+.hoshi-md td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left;
+  vertical-align: top;
+}
+
+.hoshi-md th {
+  background: #1a1a1a;
+  color: #ffffff;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hoshi-md tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.hoshi-md tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.hoshi-code-wrap code.hljs {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: #e6e6e6;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #71717a;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-meta .hljs-keyword {
+  color: #c4b5fd;
+}
+
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp,
+.hljs-template-tag {
+  color: #86efac;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-variable.constant_ {
+  color: #fcd34d;
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-function .hljs-title,
+.hljs-title.class_,
+.hljs-section {
+  color: #7dd3fc;
+}
+
+.hljs-type,
+.hljs-built_in,
+.hljs-class .hljs-title {
+  color: #93c5fd;
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  color: #e2e8f0;
+}
+
+.hljs-variable,
+.hljs-params,
+.hljs-template-variable {
+  color: #fda4af;
+}
+
+.hljs-meta,
+.hljs-meta .hljs-string,
+.hljs-tag,
+.hljs-name {
+  color: #a1a1aa;
+}
+
+.hljs-addition {
+  color: #86efac;
+  background: rgba(134, 239, 172, 0.08);
+}
+
+.hljs-deletion {
+  color: #fca5a5;
+  background: rgba(252, 165, 165, 0.08);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 600;
+}
+
+.agent-activity {
+  @apply min-w-0 divide-y divide-white/10 rounded-lg border border-white/10 bg-[#161616];
+}
+
+.agent-action summary {
+  @apply grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-2 px-3 py-2 text-xs hover:bg-white/5;
+}
+
+.agent-action-label { @apply text-[#ececec]; }
+.agent-action-target { @apply truncate text-[#aaa]; }
+.agent-action-status { @apply shrink-0 text-[11px] text-[#aaa]; }
+.agent-action[data-status="error"] .agent-action-status { @apply text-red-300; }
+.agent-action[data-status="running"] .agent-action-status { @apply text-white; }
+.agent-action pre { @apply max-h-56 overflow-auto border-t border-white/10 px-3 py-2 text-xs text-[#bdbdbd] whitespace-pre-wrap wrap-anywhere; }
+.agent-action pre.agent-diff { @apply whitespace-pre; }
+
+.context-counter {
+  @apply inline-flex h-7 max-w-36 shrink items-center overflow-hidden rounded-full border border-white/[0.09] bg-[#181818]/90 px-2.5 text-[10.5px] text-[#a6a6a6] tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+#run-notice:not(:empty) {
+  min-height: 1rem;
+}
+
+#skill-autocomplete { max-width: calc(100% - 1rem); }
+#empty-hero { min-height: 0; overflow-y: auto; justify-content: safe center; }
+#header-mode-badge { min-width: 0; }
+button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid #bdbdbd; outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  #sidebar { position: absolute; z-index: 35; top: 3rem; bottom: 0; }
+  #sidebar:not(.sidebar-open) { width: 0; border-width: 0; visibility: hidden; }
+  #sidebar.sidebar-open { width: 272px; visibility: visible; }
+  #messages-scroll, #bottom-composer-slot, #empty-hero { padding-inline: .75rem; }
+  #header-mode-badge { display: none; }
+  .context-counter { max-width: 92px; padding-inline: .4rem; font-size: 9px; }
+  .agent-action summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .agent-action-target:not(:empty) { grid-row: 2; grid-column: 1 / -1; }
+  .agent-action-target:empty { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-msg, .anim-pop, .hoshi-wordmark, .stream-cursor::after { animation: none; }
+}
+
+/* Финальный полишинг поверхностей и глубины */
+main {
+  background-color: #0b0b0b;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -5%, rgba(255, 255, 255, 0.045), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 105%, rgba(255, 255, 255, 0.018), transparent 70%);
+}
+
+#sidebar {
+  background: linear-gradient(180deg, #151515 0%, #111111 100%);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+#new-chat-btn {
+  background: linear-gradient(180deg, #282828 0%, #202020 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+#new-chat-btn:hover {
+  background: linear-gradient(180deg, #323232 0%, #272727 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.agent-action {
+  background: linear-gradient(180deg, #171717 0%, #131313 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+#skill-autocomplete {
+  background: rgba(22, 22, 22, 0.92);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.context-counter {
+  background: linear-gradient(180deg, #222222 0%, #1a1a1a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Тонкая архитектурная сетка на стартовом экране с радиальным затуханием */
+#empty-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 45%, #000 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 45%, #000 10%, transparent 75%);
+  z-index: 0;
+}
+
+#empty-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Глубина для код-блоков и цитат в ответах */
+.hoshi-md pre {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.hoshi-md blockquote {
+  border-left: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 0 10px 10px 0;
+  padding: 0.4rem 0.85rem;
+}
+
+#chat-list li,
+#project-list li {
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+#settings-btn {
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#settings-btn:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}

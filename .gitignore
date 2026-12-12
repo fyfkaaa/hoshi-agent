@@ -1,0 +1,17 @@
+logs
+*.log
+npm-debug.log*
+node_modules
+dist
+*.local
+.DS_Store
+src-tauri/target
+.env
+.env.*
+*.session
+__pycache__/
+*.pyc
+.crush/
+build/
+web/dist/
+web/node_modules/

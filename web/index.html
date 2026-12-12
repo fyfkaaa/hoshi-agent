@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hoshi (星): локальный десктоп-ассистент</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23090909'/%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='none' stroke='%23ff7060' stroke-width='2.5'/%3E%3Ctext x='32' y='44' font-size='32' font-family='serif' text-anchor='middle' fill='%23ff7060'%3E%E6%98%9F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+
+<body id="top" class="antialiased selection:bg-[#ff7060]/30 selection:text-inherit">
+  <!-- Единственный элемент со стеклом (R-10) -->
+  <header class="sticky top-0 z-40 border-b hoshi-hairline bg-[var(--header-bg)] backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2.5 sm:px-8">
+      <a href="#top" aria-label="hoshi: вернуться в начало страницы"
+        class="inline-flex min-h-11 items-center gap-3 text-sm font-bold tracking-tight text-[var(--ink)]">
+        <span aria-hidden="true"
+          class="hoshi-hanko inline-flex h-8 w-8 items-center justify-center rounded-[5px] text-base font-bold leading-none">
+          星
+        </span>
+        <span>hoshi</span>
+      </a>
+
+      <nav aria-label="Разделы сайта" class="hidden md:flex items-center gap-1 text-[13px]">
+        <a href="#demo" class="hoshi-ghost-btn inline-flex min-h-11 items-center rounded-md px-3.5">интерфейс</a>
+        <a href="#capabilities" class="hoshi-ghost-btn inline-flex min-h-11 items-center rounded-md px-3.5">возможности</a>
+        <a href="#architecture" class="hoshi-ghost-btn inline-flex min-h-11 items-center rounded-md px-3.5">стек</a>
+        <a href="#install" class="hoshi-ghost-btn inline-flex min-h-11 items-center rounded-md px-3.5">запуск</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5">
+        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Переключить светлую и тёмную тему"
+          class="hoshi-ghost-btn inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-xs">
+          <span id="theme-mark" aria-hidden="true" class="text-[var(--hanko)]">◐</span>
+          <span id="theme-label">светлая</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer"
+          aria-label="Открыть навигацию"
+          class="hoshi-ghost-btn inline-flex min-h-11 min-w-11 items-center justify-center rounded-md md:hidden">
+          <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Навигация"
+      class="hidden border-t hoshi-hairline bg-[var(--surface)] px-5 py-3 md:hidden shadow-2xl">
+      <div class="flex flex-col text-sm">
+        <a href="#demo" class="mobile-nav-link inline-flex min-h-11 items-center text-[var(--ink)]">интерфейс</a>
+        <a href="#capabilities" class="mobile-nav-link inline-flex min-h-11 items-center text-[var(--ink)]">возможности</a>
+        <a href="#architecture" class="mobile-nav-link inline-flex min-h-11 items-center text-[var(--ink)]">стек</a>
+        <a href="#install" class="mobile-nav-link inline-flex min-h-11 items-center text-[var(--ink)]">запуск</a>
+        <button id="mobile-menu-close" type="button"
+          class="hoshi-outline-btn mt-2 inline-flex min-h-11 items-center justify-center rounded-md px-4 text-xs">
+          закрыть
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Секция 1: Редакционный Hero + Живая копия рабочего окна hoshi -->
+    <section class="mx-auto max-w-6xl px-5 pt-10 pb-16 sm:px-8 md:pt-16 md:pb-24">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="flex items-center gap-4">
+            <div aria-hidden="true"
+              class="hoshi-hanko flex h-14 w-14 shrink-0 items-center justify-center rounded-md text-3xl font-bold leading-none">
+              星
+            </div>
+            <h1 class="hoshi-wordmark text-5xl font-bold tracking-[-0.05em] sm:text-7xl leading-none pb-1">
+              hoshi
+            </h1>
+          </div>
+
+          <p class="max-w-2xl text-base leading-[1.7] text-[var(--muted)] sm:text-lg">
+            локальный десктоп-ассистент на tauri v2, python и lua. чат с памятью, ветка кода по папкам проектов, свой встроенный браузер с перехватом управления, mcp и любые провайдеры.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-end gap-4">
+          <div class="text-xs leading-relaxed text-[var(--subtle)] lg:text-right">
+            <div>ui: tailwind v4 · vanilla js</div>
+            <div>core: rust · tauri webview</div>
+            <div>runtime: python worker · lua</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="#install" class="hoshi-cta inline-flex min-h-11 items-center rounded-lg px-5 text-xs font-semibold">
+              собрать локально
+            </a>
+            <a href="#capabilities" class="hoshi-outline-btn inline-flex min-h-11 items-center rounded-lg px-4 text-xs">
+              что внутри
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Центр внимания: Живое интерактивное окно приложения hoshi -->
+      <section id="demo" aria-label="Интерактивное окно hoshi"
+        class="mt-12 overflow-hidden rounded-2xl border hoshi-surface shadow-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <!-- Левый сайдбар окна hoshi -->
+          <aside id="demo-sidebar"
+            class="border-b md:border-b-0 md:border-r hoshi-hairline bg-[var(--surface)] md:col-span-4 lg:col-span-3 flex flex-col justify-between">
+            <div class="p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-[var(--ink)]">
+                  <span aria-hidden="true" class="text-[var(--hanko)]">星</span>
+                  <span>hoshi</span>
+                </div>
+                <div role="group" aria-label="Переключатель режима в демо"
+                  class="inline-flex rounded-full border hoshi-hairline bg-[var(--bg)] p-0.5 text-[11px]">
+                  <button type="button" data-demo-mode="chat" aria-pressed="true"
+                    class="demo-mode-btn min-h-11 md:min-h-[30px] rounded-full px-3 transition-colors">
+                    чат
+                  </button>
+                  <button type="button" data-demo-mode="code" aria-pressed="false"
+                    class="demo-mode-btn min-h-11 md:min-h-[30px] rounded-full px-3 transition-colors">
+                    код
+                  </button>
+                </div>
+              </div>
+
+              <button id="demo-new-chat" type="button"
+                class="hoshi-surface-2 flex min-h-11 w-full items-center gap-2 rounded-full border px-3.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--hairline-strong)] transition-colors">
+                <span aria-hidden="true">+</span>
+                <span>новый чат</span>
+              </button>
+
+              <div class="space-y-1.5 pt-1">
+                <div id="demo-group-label" class="px-1 text-[10px] uppercase tracking-wider text-[var(--subtle)]">
+                  чаты
+                </div>
+                <div id="demo-threads" class="space-y-1"></div>
+              </div>
+            </div>
+
+            <div class="hidden md:flex items-center justify-between border-t hoshi-hairline px-4 py-2.5 text-[11px] text-[var(--subtle)]">
+              <span id="demo-workspace-pill" class="truncate">~/Hoshi-VibeCodeTest</span>
+              <span id="demo-backend-pill">py</span>
+            </div>
+          </aside>
+
+          <!-- Основная рабочая область окна hoshi -->
+          <div class="md:col-span-8 lg:col-span-9 flex flex-col bg-[var(--bg)] min-w-0">
+            <!-- Топ-бар окна hoshi -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b hoshi-hairline px-4 py-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span id="demo-chat-title" class="text-xs font-semibold text-[var(--ink)] truncate">
+                  правка worker и think-панели
+                </span>
+                <span id="demo-mode-tag" class="rounded-full border hoshi-hairline bg-[var(--surface)] px-2.5 py-0.5 text-[10.5px] text-[var(--muted)]">
+                  чат
+                </span>
+              </div>
+
+              <button id="demo-browser-toggle" type="button" aria-expanded="false" aria-controls="demo-browser-pane"
+                class="hoshi-surface inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-[11px] text-[var(--ink)] hover:border-[var(--hairline-strong)] transition-colors">
+                <span id="demo-browser-dot" aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[var(--hanko)]"></span>
+                <span>браузер</span>
+              </button>
+            </div>
+
+            <!-- Встроенный drawer личного браузера (по кнопке браузер) -->
+            <div id="demo-browser-pane"
+              class="hidden border-b hoshi-hairline bg-[var(--surface)] px-4 py-3 text-xs space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="text-[var(--subtle)]">hoshi-browser (tauri webview):</span>
+                  <span id="demo-browser-url" class="ml-1 text-[var(--ink)] break-all">https://wiki.archlinux.org/title/Tauri</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="demo-browser-takeover" type="button" aria-pressed="false"
+                    class="hoshi-cta min-h-11 rounded-full px-3.5 text-[11px] font-semibold">
+                    взять управление
+                  </button>
+                  <button id="demo-browser-close" type="button"
+                    class="hoshi-outline-btn min-h-11 rounded-full px-3 text-[11px]">
+                    в фон
+                  </button>
+                </div>
+              </div>
+              <p id="demo-browser-status" class="text-[11px] text-[var(--muted)]">
+                сессия браузера сохраняется в ~/.local/share/hoshi/tauri_browser. сейчас окно управляется инструментом browser_open.
+              </p>
+            </div>
+
+            <!-- Поток сообщений + empty / loading / error состояния внутри интерфейса -->
+            <div id="demo-messages" class="flex-1 space-y-4 p-4 sm:p-6 min-h-[340px] max-h-[430px] overflow-y-auto"></div>
+
+            <!-- Композер окна hoshi -->
+            <form id="demo-composer" class="border-t hoshi-hairline p-3 sm:p-4 bg-[var(--bg)]">
+              <div class="rounded-2xl border hoshi-surface p-3 space-y-2.5">
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span class="text-[var(--subtle)]">пресет:</span>
+                  <button type="button" data-prompt-chip="покажи разницу между чатом и кодом"
+                    class="prompt-chip min-h-11 rounded-full border hoshi-hairline bg-[var(--bg)] px-3 text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
+                    чат vs код
+                  </button>
+                  <button type="button" data-prompt-chip="@antislop проверь блок think"
+                    class="prompt-chip min-h-11 rounded-full border hoshi-hairline bg-[var(--bg)] px-3 text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
+                    @antislop + think
+                  </button>
+                  <button type="button" data-prompt-chip="/error проверить обработчик сбоя"
+                    class="prompt-chip min-h-11 rounded-full border hoshi-hairline bg-[var(--bg)] px-3 text-[var(--muted)] hover:text-[var(--ink)] transition-colors">
+                    тест ошибки
+                  </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <label for="demo-prompt-input" class="sr-only">Сообщение для демо-сессии hoshi</label>
+                  <input id="demo-prompt-input" type="text" placeholder="напиши команду, @скилл или /error..."
+                    class="min-h-11 flex-1 bg-transparent px-1.5 text-xs text-[var(--ink)] placeholder:text-[var(--subtle)]" />
+
+                  <div class="flex items-center justify-between sm:justify-end gap-2">
+                    <div role="group" aria-label="Уровень рассуждений" class="inline-flex items-center gap-1 rounded-full border hoshi-hairline bg-[var(--bg)] px-2 py-0.5 text-[11px]">
+                      <button type="button" data-effort="low" aria-pressed="false" class="effort-chip min-h-11 sm:min-h-[30px] rounded-full px-2">low</button>
+                      <button type="button" data-effort="medium" aria-pressed="false" class="effort-chip min-h-11 sm:min-h-[30px] rounded-full px-2">med</button>
+                      <button type="button" data-effort="high" aria-pressed="true" class="effort-chip min-h-11 sm:min-h-[30px] rounded-full px-2">high</button>
+                      <button type="button" data-effort="xhigh" aria-pressed="false" class="effort-chip min-h-11 sm:min-h-[30px] rounded-full px-2">xhigh</button>
+                    </div>
+
+                    <button type="submit"
+                      class="hoshi-cta min-h-11 rounded-full px-4 text-xs font-semibold shrink-0">
+                      отправить
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Секция 2 (RHYTHM 3): Асимметричный индекс возможностей со sticky-фильтром слева -->
+    <section id="capabilities" class="border-t hoshi-hairline bg-[var(--surface)]">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5 lg:sticky lg:top-24 lg:self-start space-y-6">
+            <div class="space-y-3">
+              <div class="text-xs text-[var(--hanko)]">01 / модули</div>
+              <h2 class="text-2xl font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl">
+                только то, что реально лежит в коде
+              </h2>
+              <p class="text-xs leading-[1.75] text-[var(--muted)]">
+                без выдуманных бенчмарков и мёртвых обещаний. каждая функция ниже подключена в модулях <code class="text-[var(--ink)]">backend/</code>, <code class="text-[var(--ink)]">src/</code> и <code class="text-[var(--ink)]">src-tauri/</code>.
+              </p>
+            </div>
+
+            <!-- Чистая полоса фильтров без громоздких коробок -->
+            <div role="tablist" aria-label="Фильтр возможностей" class="flex flex-wrap gap-x-4 gap-y-1 border-b hoshi-hairline pb-2">
+              <button type="button" role="tab" data-cap-cat="all" aria-selected="true"
+                class="cap-tab min-h-11 text-xs font-medium transition-colors">
+                все
+              </button>
+              <button type="button" role="tab" data-cap-cat="workspace" aria-selected="false"
+                class="cap-tab min-h-11 text-xs font-medium transition-colors">
+                файлы и код
+              </button>
+              <button type="button" role="tab" data-cap-cat="browser" aria-selected="false"
+                class="cap-tab min-h-11 text-xs font-medium transition-colors">
+                браузер
+              </button>
+              <button type="button" role="tab" data-cap-cat="providers" aria-selected="false"
+                class="cap-tab min-h-11 text-xs font-medium transition-colors">
+                провайдеры
+              </button>
+              <button type="button" role="tab" data-cap-cat="extensions" aria-selected="false"
+                class="cap-tab min-h-11 text-xs font-medium transition-colors">
+                расширения
+              </button>
+            </div>
+
+            <div>
+              <label for="cap-search" class="sr-only">Поиск по модулям hoshi</label>
+              <input id="cap-search" type="search" placeholder="фильтр: mcp, lua, github, webview..."
+                class="min-h-11 w-full border-b hoshi-hairline bg-transparent px-1 text-xs text-[var(--ink)] placeholder:text-[var(--subtle)] focus:border-[var(--ink)]" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div id="cap-empty" class="hidden py-10 space-y-3 border-t hoshi-hairline">
+              <div class="text-sm font-semibold text-[var(--ink)]">ничего не нашлось</div>
+              <p id="cap-empty-msg" class="text-xs text-[var(--muted)]">попробуй другое слово или сбрось фильтр.</p>
+              <button id="cap-reset" type="button"
+                class="hoshi-outline-btn inline-flex min-h-11 items-center rounded-md px-4 text-xs">
+                сбросить
+              </button>
+            </div>
+
+            <div id="cap-rows" class="divide-y divide-[var(--hairline)] border-t border-b hoshi-hairline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 3 (RHYTHM 3): Горизонтальная схема 3 слоёв + интерактивные конфиги -->
+    <section id="architecture" class="border-t hoshi-hairline bg-[var(--bg)]">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24 space-y-12">
+        <div class="reveal-block flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div class="space-y-2">
+            <div class="text-xs text-[var(--hanko)]">02 / архитектура</div>
+            <h2 class="text-2xl font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl">
+              три слоя без блокировки ui
+            </h2>
+          </div>
+          <p class="max-w-md text-xs leading-relaxed text-[var(--muted)]">
+            вызовы из фронта идут через <code class="text-[var(--ink)]">window.__TAURI__.core.invoke</code> в rust и дальше в долгоживущий stdin/stdout воркер на python или скрипт lua.
+          </p>
+        </div>
+
+        <!-- 3 колонки через вертикальные hairline-разделители (не карточки!) -->
+        <div class="reveal-block grid grid-cols-1 gap-8 border-t border-b hoshi-hairline py-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[var(--hairline)]">
+          <div class="md:pr-8 space-y-3">
+            <div class="text-xs text-[var(--subtle)]">ui · src/</div>
+            <h3 class="text-base font-bold text-[var(--ink)]">vanilla js + tailwind v4</h3>
+            <p class="text-xs leading-[1.7] text-[var(--muted)]">
+              стриминг текста и мыслей через requestAnimationFrame, gfm-парсер таблиц и списков, подсветка кода на <code class="text-[var(--ink)]">highlight.js</code>, локальные проекты кода.
+            </p>
+            <div class="pt-1 text-[11px] text-[var(--hanko)]">
+              index.html · main.js · styles.css
+            </div>
+          </div>
+
+          <div class="md:px-8 space-y-3">
+            <div class="text-xs text-[var(--subtle)]">host · src-tauri/</div>
+            <h3 class="text-base font-bold text-[var(--ink)]">rust + webview мост</h3>
+            <p class="text-xs leading-[1.7] text-[var(--muted)]">
+              асинхронные <code class="text-[var(--ink)]">call_python_stream</code> и <code class="text-[var(--ink)]">stop_python_stream</code> через <code class="text-[var(--ink)]">spawn_blocking</code>, плюс двусторонний канал управления окном <code class="text-[var(--ink)]">hoshi-browser</code>.
+            </p>
+            <div class="pt-1 text-[11px] text-[var(--hanko)]">
+              lib.rs · browser.rs · tauri.conf.json
+            </div>
+          </div>
+
+          <div class="md:pl-8 space-y-3">
+            <div class="text-xs text-[var(--subtle)]">runtime · backend/</div>
+            <h3 class="text-base font-bold text-[var(--ink)]">python воркер + lua</h3>
+            <p class="text-xs leading-[1.7] text-[var(--muted)]">
+              <code class="text-[var(--ink)]">worker.py</code> держит sdk тёплыми в памяти. <code class="text-[var(--ink)]">app.py</code> гоняет тулзы, mcp, github и память; <code class="text-[var(--ink)]">app.lua</code> отдан под быстрые локальные задачи.
+            </p>
+            <div class="pt-1 text-[11px] text-[var(--hanko)]">
+              worker.py · app.py · app.lua
+            </div>
+          </div>
+        </div>
+
+        <!-- Компактный инспектор локальных файлов данных -->
+        <div class="reveal-block grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-4 space-y-2">
+            <div class="text-xs font-bold text-[var(--ink)]">локальные данные (~/.local/share/hoshi/)</div>
+            <p class="text-xs leading-relaxed text-[var(--muted)]">
+              ключи и токены лежат в файлах с правами <code class="text-[var(--ink)]">0600</code> и не светятся во фронтенде.
+            </p>
+            <div role="tablist" aria-label="Примеры конфигов hoshi" class="flex flex-col pt-2">
+              <button type="button" role="tab" data-schema="providers" aria-selected="true"
+                class="schema-tab min-h-11 border-l-2 px-3.5 text-left text-xs transition-colors">
+                providers.json
+              </button>
+              <button type="button" role="tab" data-schema="tools" aria-selected="false"
+                class="schema-tab min-h-11 border-l-2 px-3.5 text-left text-xs transition-colors">
+                LOCAL_TOOLS (код и шелл)
+              </button>
+              <button type="button" role="tab" data-schema="extensions" aria-selected="false"
+                class="schema-tab min-h-11 border-l-2 px-3.5 text-left text-xs transition-colors">
+                extensions.json (mcp / skills)
+              </button>
+              <button type="button" role="tab" data-schema="connectors" aria-selected="false"
+                class="schema-tab min-h-11 border-l-2 px-3.5 text-left text-xs transition-colors">
+                connectors.json & memory.json
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 overflow-hidden rounded-xl border hoshi-surface">
+            <div class="flex items-center justify-between gap-2 border-b hoshi-hairline px-4 py-2 text-xs">
+              <span id="schema-path" class="text-[var(--muted)] truncate">~/.local/share/hoshi/providers.json</span>
+              <button id="copy-schema-btn" type="button"
+                class="hoshi-ghost-btn min-h-11 rounded-md px-3 text-xs shrink-0">
+                копировать
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-4 text-xs leading-[1.65] text-[var(--ink)]"><code id="schema-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 4: Команды сборки из AGENTS.md -->
+    <section id="install" class="border-t hoshi-hairline bg-[var(--surface)]">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="text-xs text-[var(--hanko)]">03 / сборка</div>
+            <h2 class="text-2xl font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl">
+              четыре команды из исходников
+            </h2>
+            <p class="text-xs leading-[1.7] text-[var(--muted)]">
+              готовые команды из <code class="text-[var(--ink)]">AGENTS.md</code>. для локальной сборки нужны <code class="text-[var(--ink)]">node</code>, <code class="text-[var(--ink)]">cargo</code> и <code class="text-[var(--ink)]">python3</code>.
+            </p>
+          </div>
+
+          <div id="commands-strip" class="lg:col-span-7 divide-y divide-[var(--hairline)] overflow-hidden rounded-xl border hoshi-hairline bg-[var(--bg)]"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Минимальный футер без 4-колоночного шаблона -->
+  <footer class="border-t hoshi-hairline bg-[var(--bg)]">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-7 sm:px-8 md:flex-row md:items-center md:justify-between text-xs">
+      <div class="flex flex-wrap items-center gap-3 text-[var(--muted)]">
+        <span class="font-bold text-[var(--ink)]"><span aria-hidden="true" class="text-[var(--hanko)] mr-1.5">星</span>hoshi</span>
+        <span>tauri v2 · rust · python · lua</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1 text-[var(--subtle)]">
+        <a href="#demo" class="inline-flex min-h-11 items-center px-2.5 hover:text-[var(--ink)]">интерфейс</a>
+        <a href="#capabilities" class="inline-flex min-h-11 items-center px-2.5 hover:text-[var(--ink)]">возможности</a>
+        <a href="#architecture" class="inline-flex min-h-11 items-center px-2.5 hover:text-[var(--ink)]">стек</a>
+        <a href="#install" class="inline-flex min-h-11 items-center px-2.5 hover:text-[var(--ink)]">запуск</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
